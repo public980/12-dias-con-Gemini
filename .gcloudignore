@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.git/
+.env*
+.tools/
+.gcloud/
+use-env.ps1
+use-env.bat
+npm-debug.log*

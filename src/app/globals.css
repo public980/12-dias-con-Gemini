@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0f223d;
+  color: #1f2421;
+}
+
+.postcard-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #b91c1c 0px,
+    #b91c1c 12px,
+    #fdf8f2 12px,
+    #fdf8f2 20px,
+    #15803d 20px,
+    #15803d 32px,
+    #fdf8f2 32px,
+    #fdf8f2 40px
+  );
+}
+
+@keyframes pineTwinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes windowGlow {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes chimneySmoke {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.75);
+  }
+  25% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -42px, 0) scale(1.5);
+  }
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(18px, 52vh, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 105vh, 0);
+  }
+}
+
+@keyframes auroraShift {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(-4%, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(4%, 8px, 0) scale(1.06);
+  }
+}
+
+@keyframes sleighLoop {
+  0% {
+    transform: translate3d(-18vw, 0, 0) scaleX(1);
+  }
+  24% {
+    transform: translate3d(48vw, -10px, 0) scaleX(1);
+  }
+  48% {
+    transform: translate3d(114vw, 2px, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(114vw, 8px, 0) scaleX(-1);
+  }
+  74% {
+    transform: translate3d(48vw, -6px, 0) scaleX(-1);
+  }
+  98% {
+    transform: translate3d(-18vw, 4px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-18vw, 0, 0) scaleX(1);
+  }
+}
+
+.pine-light-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pineTwinkle 2.4s ease-in-out infinite;
+}
+
+.star-twinkle {
+  animation: starTwinkle 3.5s ease-in-out infinite;
+}
+
+.window-glow {
+  animation: windowGlow 3s ease-in-out infinite;
+}
+
+.chimney-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chimneySmoke 4.2s ease-out infinite;
+}
+
+.snowflake-fall {
+  will-change: transform;
+  animation: snowfall linear infinite;
+}
+
+.aurora-glow {
+  animation: auroraShift 10s ease-in-out infinite;
+}
+
+.santa-sleigh-loop {
+  will-change: transform;
+  animation: sleighLoop 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pine-light-twinkle,
+  .star-twinkle,
+  .window-glow,
+  .chimney-smoke,
+  .snowflake-fall,
+  .aurora-glow,
+  .santa-sleigh-loop {
+    animation: none;
+  }
+}
